@@ -2,6 +2,10 @@
 
 ## 1.0.0-beta.48 (Unreleased)
 
+### Features Added
+
+- Added reason codes and affected-item counts to multi-endpoint routing diagnostics for invalid destinations, export and retry storage failures, expired batches, and capacity limits. Diagnostics omit destination values and telemetry contents. [#40897](https://github.com/Azure/azure-sdk-for-js/pull/40897)
+
 ### Breaking Changes
 
 - Updated to OpenTelemetry SDK 3.x and the matching 0.300.x instrumentation packages. Tracing now uses `@opentelemetry/sdk-trace`, and the logs API comes from `@opentelemetry/api` 1.10.0 instead of `@opentelemetry/api-logs`. See the [OpenTelemetry migration guide](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md). [#40536](https://github.com/Azure/azure-sdk-for-js/pull/40536)
@@ -9,6 +13,7 @@
 
 ### Bugs Fixed
 
+- Fixed `ItemCount` on log envelopes to reflect the sampling percentage supplied by the trace-based log processor. [#40803](https://github.com/Azure/azure-sdk-for-js/issues/40803)
 - Restricted offline retry directory permissions on Windows and POSIX before writing or replaying buffered telemetry. [#40875](https://github.com/Azure/azure-sdk-for-js/pull/40875)
 - Isolated the Microsoft Entra audience for multi-endpoint exports from the host connection string. Set `APPLICATIONINSIGHTS_MULTI_ENDPOINT_AAD_AUDIENCE` to override the public cloud default for routed telemetry. [#40586](https://github.com/Azure/azure-sdk-for-js/pull/40586)
 - Bounded routed requests and shutdown so a stalled destination cannot indefinitely block queued overflow destinations. Timed-out telemetry remains eligible for offline retry when storage is available. [#40831](https://github.com/Azure/azure-sdk-for-js/pull/40831)
